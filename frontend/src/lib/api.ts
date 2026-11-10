@@ -1,6 +1,11 @@
 import type { CurrentUser } from '../types';
 
-const apiBase = '/api';
+const rawBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+const apiBase = rawBase
+  ? rawBase.endsWith('/api')
+    ? rawBase
+    : `${rawBase}/api`
+  : '/api';
 
 export async function apiRequest<T>(
   path: string,
