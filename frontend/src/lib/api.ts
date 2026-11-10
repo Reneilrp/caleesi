@@ -1,7 +1,7 @@
 import type { CurrentUser } from '../types';
 
 const rawBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
-const apiBase = rawBase
+export const apiBase = rawBase
   ? rawBase.endsWith('/api')
     ? rawBase
     : `${rawBase}/api`

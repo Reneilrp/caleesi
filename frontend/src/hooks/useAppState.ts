@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { FormEvent } from 'react';
 import type { AppTab, CurrentUser, Memory, Gift, Transaction, Godparent, PaymentMethod, GrowthMeasurement, Message, Conversation } from '../types';
-import { apiBlob, apiRequest } from '../lib/api';
+import { apiBlob, apiRequest, apiBase } from '../lib/api';
 
 const appTabs: AppTab[] = ['landing', 'dashboard', 'capsule', 'registry', 'treasury', 'godparents', 'messages', 'settings'];
 
@@ -92,7 +92,7 @@ export function useAppState() {
     setLoginError('');
 
     try {
-      const response = await fetch('/api/login', {
+      const response = await fetch(`${apiBase}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -566,7 +566,7 @@ export function useAppState() {
     setGpSuccessMsg('');
 
     try {
-      const response = await fetch('/api/godparents', {
+      const response = await fetch(`${apiBase}/godparents`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
