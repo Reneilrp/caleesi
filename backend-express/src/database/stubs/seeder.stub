@@ -1,0 +1,6 @@
+module.exports = {
+  async run({ db, call }) {
+    // await db.query('INSERT INTO ...', [...]);
+    // await call('AnotherSeeder');
+  },
+};

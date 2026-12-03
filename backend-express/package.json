@@ -6,7 +6,20 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "migrate": "node src/migrate.js"
+    "cli": "node cli.js",
+    "migrate": "node cli.js migrate",
+    "migrate:seed": "node cli.js migrate --seed",
+    "migrate:fresh": "node cli.js migrate:fresh",
+    "migrate:fresh:seed": "node cli.js migrate:fresh --seed",
+    "migrate:refresh": "node cli.js migrate:refresh",
+    "migrate:rollback": "node cli.js migrate:rollback",
+    "migrate:reset": "node cli.js migrate:reset",
+    "migrate:status": "node cli.js migrate:status",
+    "db:seed": "node cli.js db:seed",
+    "db:create": "node cli.js db:create",
+    "db:wipe": "node cli.js db:wipe",
+    "make:migration": "node cli.js make:migration",
+    "make:seeder": "node cli.js make:seeder"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
